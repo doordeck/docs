@@ -61,7 +61,7 @@ var response = await sdk.GetAccount().RefreshToken("REFRESH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (TokenResponse)
 response = await sdk.account.refresh_token("REFRESH_TOKEN")
 ```
 
@@ -87,7 +87,7 @@ sdk.account().logout()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.account().logoutAsync();
 ```
 
@@ -103,7 +103,7 @@ await sdk.account().logout()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.account().logout();
 ```
 
@@ -119,7 +119,7 @@ await sdk.GetAccount().Logout();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.logout()
 ```
 
@@ -191,7 +191,7 @@ var response = await sdk.GetAccount().RegisterEphemeralKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (RegisterEphemeralKeyResponse)
 response = await sdk.account.register_ephemeral_key(
   "BASE64_PUBLIC_KEY", 
   "BASE64_PRIVATE_KEY"
@@ -259,7 +259,7 @@ var response = await sdk.GetAccount().RegisterEphemeralKeyWithSecondaryAuthentic
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (RegisterEphemeralKeyWithSecondaryAuthenticationResponse)
 response = await sdk.account.register_ephemeral_key_with_secondary_authentication("BASE64_PUBLIC_KEY")
 ```
 
@@ -334,7 +334,7 @@ var response = await sdk.GetAccount().VerifyEphemeralKeyRegistration(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (RegisterEphemeralKeyResponse)
 response = await sdk.account.verify_ephemeral_key_registration(
   "CODE", 
   "BASE64_PUBLIC_KEY", 
@@ -363,7 +363,7 @@ sdk.account().reverifyEmail()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.account().reverifyEmailAsync();
 ```
 
@@ -379,7 +379,7 @@ await sdk.account().reverifyEmail()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.account().reverifyEmail();
 ```
 
@@ -395,7 +395,7 @@ await sdk.GetAccount().ReverifyEmail();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.reverify_email()
 ```
 
@@ -423,7 +423,7 @@ sdk.account().changePassword(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.account().changePasswordAsync("OLD_PASSWORD", "NEW_PASSWORD");
 ```
 
@@ -442,7 +442,7 @@ await sdk.account().changePassword(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.account().changePassword(
   "OLD_PASSWORD", 
   "NEW_PASSWORD"
@@ -453,7 +453,7 @@ await com.doordeck.multiplatform.sdk.api.account().changePassword(
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetAccount().ChangePassword(
   oldPassword: "OLD_PASSWORD", 
   newPassword: "NEW_PASSWORD"
@@ -464,7 +464,7 @@ await sdk.GetAccount().ChangePassword(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.change_password(
   "OLD_PASSWORD", 
   "NEW_PASSWORD"
@@ -520,7 +520,7 @@ var response = await sdk.GetAccount().GetUserDetails();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (UserDetailsResponse)
 response = await sdk.account.get_user_details()
 ```
 
@@ -541,7 +541,7 @@ sdk.account().updateUserDetails("DISPLAY_NAME")
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.account().updateUserDetailsAsync("DISPLAY_NAME");
 ```
 
@@ -557,7 +557,7 @@ await sdk.account().updateUserDetails(displayName: "DISPLAY_NAME")
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.account().updateUserDetails("DISPLAY_NAME");
 ```
 
@@ -573,7 +573,7 @@ await sdk.GetAccount().UpdateUserDetails("DISPLAY_NAME");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.update_user_details("DISPLAY_NAME")
 ```
 
@@ -604,7 +604,7 @@ sdk.account().deleteAccount()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.account().deleteAccountAsync();
 ```
 
@@ -620,7 +620,7 @@ await sdk.account().deleteAccount()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.account().deleteAccount();
 ```
 
@@ -636,7 +636,7 @@ await sdk.GetAccount().DeleteAccount();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.delete_account()
 ```
 

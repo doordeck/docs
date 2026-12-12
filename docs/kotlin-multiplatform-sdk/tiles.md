@@ -49,7 +49,7 @@ var response = await sdk.GetTiles().GetLocksBelongingToTile(TILE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (TileLocksResponse)
 response = await sdk.tiles.get_locks_belonging_to_tile("TILE_ID")
 ```
 
@@ -74,7 +74,7 @@ sdk.tiles().associateMultipleLocks(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.tiles().associateMultipleLocksAsync(TILE_ID, SITE_ID, List.of(LOCK_ID));
 ```
 
@@ -94,7 +94,7 @@ await sdk.tiles().associateMultipleLocks(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.tiles().associateMultipleLocks(
   "TILE_ID", 
   "SITE_ID", 
@@ -118,7 +118,7 @@ await sdk.GetTiles().AssociateMultipleLocks(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.tiles.associate_multiple_locks(
   "TILE_ID", 
   "SITE_ID", 

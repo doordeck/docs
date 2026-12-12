@@ -25,7 +25,7 @@ var response = sdk.sites().listSitesAsync();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<SiteResponse> asynchronously
+// Returns an Array<SiteResponse> asynchronously
 let response = await sdk.sites().listSites()
 ```
 
@@ -49,7 +49,7 @@ var response = await sdk.GetSites().ListSites();
 <TabItem value="python" label="Python">
 
 ```python 
-# Returns a Future[SimpleNamespace]
+# Returns a list of dicts (SiteResponse)
 response = await sdk.sites.list_sites()
 ```
 
@@ -78,7 +78,7 @@ var response = sdk.sites().getLocksForSiteAsync(SITE_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<SiteLocksResponse> asynchronously
+// Returns an Array<SiteLocksResponse> asynchronously
 let response = await sdk.sites().getLocksForSite(siteId: SITE_ID)
 ```
 
@@ -94,7 +94,7 @@ const response = await com.doordeck.multiplatform.sdk.api.sites().getLocksForSit
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns a Task<List<SiteLocksResponse>>
+// Returns a Task<List<LockResponse>>
 var response = await sdk.GetSites().GetLocksForSite(SITE_ID);
 ```
 
@@ -102,7 +102,7 @@ var response = await sdk.GetSites().GetLocksForSite(SITE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list of dicts (SiteLocksResponse)
 response = await sdk.sites.get_locks_for_site("SITE_ID")
 ```
 
@@ -131,7 +131,7 @@ var response = sdk.sites().getUsersForSiteAsync(SITE_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<UserForSiteResponse> asynchronously
+// Returns an Array<UserForSiteResponse> asynchronously
 let response = await sdk.sites().getUsersForSite(siteId: SITE_ID)
 ```
 
@@ -155,7 +155,7 @@ var response = await sdk.GetSites().GetUsersForSite(SITE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list of dicts (UserForSiteResponse)
 response = await sdk.sites.get_users_for_site("SITE_ID")
 ```
 
