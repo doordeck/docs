@@ -49,7 +49,7 @@ var response = await sdk.GetLockOperations().GetSingleLock(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (LockResponse)
 response = await sdk.lock_operations.get_single_lock("LOCK_ID")
 ```
 
@@ -62,7 +62,7 @@ response = await sdk.lock_operations.get_single_lock("LOCK_ID")
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a List<LockAuditTrailResponse>
+// Returns a List<AuditResponse>
 val response = sdk.lockOperations().getLockAuditTrail(LOCK_ID)
 ```
 
@@ -70,7 +70,7 @@ val response = sdk.lockOperations().getLockAuditTrail(LOCK_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<List<LockAuditTrailResponse>>
+// Returns a CompletableFuture<List<AuditResponse>>
 var response = sdk.lockOperations().getLockAuditTrailAsync(LOCK_ID);
 ```
 
@@ -78,7 +78,7 @@ var response = sdk.lockOperations().getLockAuditTrailAsync(LOCK_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<LockAuditTrailResponse> asynchronously
+// Returns an Array<AuditResponse> asynchronously
 let response = await sdk.lockOperations().getLockAuditTrail(
   lockId: LOCK_ID, 
   start: START, 
@@ -90,7 +90,7 @@ let response = await sdk.lockOperations().getLockAuditTrail(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<Array<LockAuditTrailResponse>>
+// Returns a Promise<Array<AuditResponse>>
 const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getLockAuditTrail("LOCK_ID");
 ```
 
@@ -106,7 +106,7 @@ var response = await sdk.GetLockOperations().GetLockAuditTrail(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (AuditResponse)
 response = await sdk.lock_operations.get_lock_audit_trail("LOCK_ID")
 ```
 
@@ -135,7 +135,7 @@ var response = sdk.lockOperations().getAuditForUserAsync(USER_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<AuditResponse> asynchronously
+// Returns an Array<AuditResponse> asynchronously
 let response = await sdk.lockOperations().getAuditForUser(
   userId: USER_ID, 
   start: START, 
@@ -163,7 +163,7 @@ var response = await sdk.GetLockOperations().GetAuditForUser(USER_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (AuditResponse)
 response = await sdk.lock_operations.get_audit_for_user("USER_ID")
 ```
 
@@ -192,7 +192,7 @@ var response = sdk.lockOperations().getUsersForLockAsync(LOCK_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<UserLockResponse> asynchronously
+// Returns an Array<UserLockResponse> asynchronously
 let response = await sdk.lockOperations().getUsersForLock(lockId: LOCK_ID)
 ```
 
@@ -216,7 +216,7 @@ var response = await sdk.GetLockOperations().GetUsersForLock(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (UserLockResponse)
 response = await sdk.lock_operations.get_users_for_lock("LOCK_ID")
 ```
 
@@ -269,7 +269,7 @@ var response = await sdk.GetLockOperations().GetLocksForUser(USER_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (LockUserResponse)
 response = await sdk.lock_operations.get_locks_for_user("USER_ID")
 ```
 
@@ -293,7 +293,7 @@ sdk.lockOperations().updateLockName(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateLockNameAsync(LOCK_ID, "LOCK_NAME");
 ```
 
@@ -312,7 +312,7 @@ await sdk.lockOperations().updateLockName(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateLockName(
   "LOCK_ID", 
   "LOCK_NAME"
@@ -361,7 +361,7 @@ sdk.lockOperations().updateLockFavourite(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateLockFavouriteAsync(LOCK_ID, true);
 ```
 
@@ -380,7 +380,7 @@ await sdk.lockOperations().updateLockFavourite(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateLockFavourite(
   "LOCK_ID", 
   true
@@ -429,7 +429,7 @@ sdk.lockOperations().updateLockSettingDefaultName(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateLockSettingDefaultNameAsync(LOCK_ID, LOCK_NAME);
 ```
 
@@ -448,7 +448,7 @@ await sdk.lockOperations().updateLockSettingDefaultName(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateLockSettingDefaultName(
   "LOCK_ID", 
   "LOCK_NAME"
@@ -497,7 +497,7 @@ sdk.lockOperations().setLockSettingPermittedAddresses(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().setLockSettingPermittedAddressesAsync(LOCK_ID, List.of(PERMITTED_ADDRESS));
 ```
 
@@ -516,7 +516,7 @@ await sdk.lockOperations().setLockSettingPermittedAddresses(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().setLockSettingPermittedAddresses(
   "LOCK_ID", 
   ["PERMITTED_ADDRESS"]
@@ -565,7 +565,7 @@ sdk.lockOperations().updateLockSettingHidden(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateLockSettingHiddenAsync(LOCK_ID, true);
 ```
 
@@ -584,7 +584,7 @@ await sdk.lockOperations().updateLockSettingHidden(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateLockSettingHidden(
   "LOCK_ID", 
   true
@@ -645,7 +645,7 @@ var timeRequirement = new LockOperations.TimeRequirement.Builder()
     .setTimezone(TIMEZONE_ID)
     .setDays(EnumSet.of(DayOfWeek.MONDAY))
     .build();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().setLockSettingTimeRestrictionsAsync(LOCK_ID, List.of(timeRequirement));
 ```
 
@@ -676,7 +676,7 @@ const timeRequirement = new com.doordeck.multiplatform.sdk.model.data.LockOperat
   .setTimezone("TIMEZONE")
   .setDays(new Set("MONDAY"))
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().setLockSettingTimeRestrictions(
   "LOCK_ID",
   [timeRequirement]
@@ -693,7 +693,7 @@ var timeRequirement = new TimeRequirement(
   timezone: TIMEZONE, 
   days: [DayOfWeek.MONDAY]
 );
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().SetLockSettingTimeRestrictions(
   lockId: LOCK_ID, 
   times: [timeRequirement]
@@ -749,7 +749,7 @@ var locationRequirement = new LockOperations.LocationRequirement.Builder()
   .setLongitude(LONGITUDE)
   .setEnabled(true)
   .build();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateLockSettingLocationRestrictionsAsync(LOCK_ID, locationRequirement);
 ```
 
@@ -778,7 +778,7 @@ const locationRequirement = new com.doordeck.multiplatform.sdk.model.data.LockOp
   .setLongitude(LONGITUDE)
   .setEnabled(ENABLED)
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateLockSettingLocationRestrictions(
   "LOCK_ID", 
   locationRequirement
@@ -884,7 +884,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key(
   "USER_EMAIL", 
   False
@@ -940,7 +940,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByEmail("USER_EMAIL
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_email("USER_EMAIL")
 ```
 
@@ -993,7 +993,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByTelephone("USER_T
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_telephone("USER_TELEPHONE")
 ```
 
@@ -1046,7 +1046,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByLocalKey("USER_LO
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_local_key("USER_LOCAL_KEY")
 ```
 
@@ -1099,7 +1099,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByForeignKey("USER_
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_foreign_key("USER_FOREIGN_KEY")
 ```
 
@@ -1152,7 +1152,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByIdentity("USER_ID
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (UserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_identity("USER_IDENTITY")
 ```
 
@@ -1181,7 +1181,7 @@ var response = sdk.lockOperations().getUserPublicKeyByEmailsAsync(List.of("USER_
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<BatchUserPublicKeyResponse> asynchronously
+// Returns an Array<BatchUserPublicKeyResponse> asynchronously
 let response = await sdk.lockOperations().getUserPublicKeyByEmails(emails: ["USER_EMAIL", "USER_EMAIL"])
 ```
 
@@ -1205,7 +1205,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByEmails(["USER_EMA
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (BatchUserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_emails(["USER_EMAIL", "USER_EMAIL"])
 ```
 
@@ -1234,7 +1234,7 @@ var response = sdk.lockOperations().getUserPublicKeyByTelephonesAsync(List.of("U
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<BatchUserPublicKeyResponse> asynchronously
+// Returns an Array<BatchUserPublicKeyResponse> asynchronously
 let response = await sdk.lockOperations().getUserPublicKeyByTelephones(telephones: ["USER_TELEPHONE", "USER_TELEPHONE"])
 ```
 
@@ -1258,7 +1258,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByTelephones(["USER
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (BatchUserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_telephones(["USER_TELEPHONE", "USER_TELEPHONE"])
 ```
 
@@ -1287,7 +1287,7 @@ var response = sdk.lockOperations().getUserPublicKeyByLocalKeysAsync(List.of("US
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<BatchUserPublicKeyResponse> asynchronously
+// Returns an Array<BatchUserPublicKeyResponse> asynchronously
 let response = await sdk.lockOperations().getUserPublicKeyByLocalKeys(localKeys: ["USER_LOCAL_KEY", "USER_LOCAL_KEY"])
 ```
 
@@ -1295,7 +1295,7 @@ let response = await sdk.lockOperations().getUserPublicKeyByLocalKeys(localKeys:
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<List<BatchUserPublicKeyResponse>>
+// Returns a Promise<Array<BatchUserPublicKeyResponse>>
 const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getUserPublicKeyByLocalKeys(["USER_LOCAL_KEY", "USER_LOCAL_KEY"]);
 ```
 
@@ -1311,7 +1311,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByLocalKeys(["USER_
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (BatchUserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_local_keys(["USER_LOCAL_KEY", "USER_LOCAL_KEY"])
 ```
 
@@ -1340,7 +1340,7 @@ var response = sdk.lockOperations().getUserPublicKeyByForeignKeysAsync(List.of("
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<BatchUserPublicKeyResponse> asynchronously
+// Returns an Array<BatchUserPublicKeyResponse> asynchronously
 let response = await sdk.lockOperations().getUserPublicKeyByForeignKeys(foreignKeys: ["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"])
 ```
 
@@ -1349,7 +1349,7 @@ let response = await sdk.lockOperations().getUserPublicKeyByForeignKeys(foreignK
 
 ```js showLineNumbers
 // Returns a Promise<Array<BatchUserPublicKeyResponse>>
-const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getUserPublicKeyByForeignKey(["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"]);
+const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getUserPublicKeyByForeignKeys(["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"]);
 ```
 
 </TabItem>
@@ -1364,7 +1364,7 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByForeignKeys(["USE
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (BatchUserPublicKeyResponse)
 response = await sdk.lock_operations.get_user_public_key_by_foreign_keys(["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"])
 ```
 
@@ -1401,7 +1401,7 @@ var unlockOperation = new LockOperations.UnlockOperation.Builder()
     .setLockId(LOCK_ID)
     .build())
   .build();
-// Returns CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().unlockAsync(unlockOperation);
 ```
 
@@ -1428,7 +1428,7 @@ const unlockOperation = new LockOperations.UnlockOperation.Builder()
     .setLockId("LOCK_ID")
     .build())
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().unlock(unlockOperation);
 ```
 
@@ -1497,7 +1497,7 @@ var shareLockOperation = new LockOperations.ShareLockOperation.Builder()
     .setTargetUserPublicKey(TARGET_PUBLIC_KEY)
     .build())
   .build();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().shareLockAsync(shareLockOperation);
 ```
 
@@ -1515,7 +1515,7 @@ let shareLockOperation = LockOperations.ShareLockOperationBuilder()
     .setTargetUserPublicKey(targetUserPublicKey: TARGET_PUBLIC_KEY)
     .build())
   .build()
-// Returns Void asynchronously  
+// Returns Void asynchronously
 await sdk.lockOperations().shareLock(shareLockOperation: shareLockOperation)
 ```
 
@@ -1534,7 +1534,7 @@ const shareLockOperation = new LockOperations.ShareLockOperation.Builder()
     .setTargetUserPublicKey(TARGET_PUBLIC_KEY)
     .build())
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().shareLock(shareLockOperation);
 ```
 
@@ -1542,7 +1542,7 @@ await com.doordeck.multiplatform.sdk.api.lockOperations().shareLock(shareLockOpe
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().ShareLock(
   new ShareLockOperation(
     baseOperation: new BaseOperation(LOCK_ID), 
@@ -1620,7 +1620,7 @@ var batchShareLockOperation = new LockOperations.BatchShareLockOperation.Builder
     .setTargetUserPublicKey(TARGET_PUBLIC_KEY)
     .build()))
   .build();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().batchShareLockAsync(batchShareLockOperation);
 ```
 
@@ -1638,7 +1638,7 @@ let batchShareLockOperation = LockOperations.BatchShareLockOperationBuilder()
     .setTargetUserPublicKey(targetUserPublicKey: TARGET_PUBLIC_KEY)
     .build()])
   .build()
-// Returns Void asynchronously  
+// Returns Void asynchronously
 await sdk.lockOperations().batchShareLock(batchShareLockOperation: batchShareLockOperation)
 ```
 
@@ -1657,7 +1657,7 @@ const batchShareLockOperation = new LockOperations.BatchShareLockOperation.Build
     .setTargetUserPublicKey(TARGET_PUBLIC_KEY)
     .build()])
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().batchShareLock(batchShareLockOperation);
 ```
 
@@ -1665,7 +1665,7 @@ await com.doordeck.multiplatform.sdk.api.lockOperations().batchShareLock(batchSh
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().BatchShareLock(
     new BatchShareLockOperation(
         baseOperation: new BaseOperation(LOCK_ID), 
@@ -1732,7 +1732,7 @@ var revokeAccessToLockOperation = new LockOperations.RevokeAccessToLockOperation
     .build())
   .setUsers(List.of(USER_ID))
   .build();
-// Returns Unit
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().revokeAccessToLockAsync(revokeAccessToLockOperation);
 ```
 
@@ -1761,7 +1761,7 @@ const revokeAccessToLockOperation = new LockOperations.RevokeAccessToLockOperati
     .build())
   .setUsers(["USER_ID"])
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().revokeAccessToLock(revokeAccessToLockOperation);
 ```
 
@@ -1769,7 +1769,7 @@ await com.doordeck.multiplatform.sdk.api.lockOperations().revokeAccessToLock(rev
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().RevokeAccessToLock(
   new RevokeAccessToLockOperation(
     baseOperation: new BaseOperation(LOCK_ID), 
@@ -1828,7 +1828,7 @@ var updateSecureSettingUnlockDuration = new LockOperations.UpdateSecureSettingUn
     .build())
   .setUnlockDuration(UNLOCK_DURATION)
   .build();
-// Returns Unit
+// Returns a CompletableFuture<Unit>
 sdk.lockOperations().updateSecureSettingUnlockDurationAsync(updateSecureSettingUnlockDuration);
 ```
 
@@ -1857,7 +1857,7 @@ const updateSecureSettingUnlockDuration = new LockOperations.UpdateSecureSetting
     .build())
   .setUnlockDuration(UNLOCK_DURATION)
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateSecureSettingUnlockDuration(updateSecureSettingUnlockDuration);
 ```
 
@@ -1865,7 +1865,7 @@ await com.doordeck.multiplatform.sdk.api.lockOperations().updateSecureSettingUnl
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().UpdateSecureSettingUnlockDuration(
   new UpdateSecureSettingUnlockDuration(
     baseOperation: new BaseOperation(LOCK_ID), 
@@ -1934,7 +1934,7 @@ var updateSecureSettingUnlockBetween = new LockOperations.UpdateSecureSettingUnl
     .setDays(List.of(DayOfWeek.MONDAY))
     .build())
   .build();
-// Returns Unit
+// Returns a CompletableFuture<Unit>
 updateSecureSettingUnlockBetweenAsync(updateSecureSettingUnlockBetween);
 ```
 
@@ -1973,7 +1973,7 @@ const updateSecureSettingUnlockBetween = new LockOperations.UpdateSecureSettingU
     .setDays(new Set("MONDAY"))
     .build())
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.lockOperations().updateSecureSettingUnlockBetween(updateSecureSettingUnlockBetween);
 ```
 
@@ -1990,7 +1990,7 @@ var unlockBetween = new UpdateSecureSettingUnlockBetween(
         days: [DayOfWeek.FRIDAY]
     )
 );
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetLockOperations().UpdateSecureSettingUnlockBetween(unlockBetween);
 ```
 
@@ -2023,7 +2023,7 @@ await sdk.lock_operations.update_secure_setting_unlock_between(
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns List<LockResponse>
+// Returns a List<LockResponse>
 val response = sdk.lockOperations().getPinnedLocks()
 ```
 
@@ -2039,7 +2039,7 @@ var response = sdk.lockOperations().getPinnedLocksAsync();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<LockResponse> asynchronously
+// Returns an Array<LockResponse> asynchronously
 let response = await sdk.lockOperations().getPinnedLocks()
 ```
 
@@ -2063,7 +2063,7 @@ var response = await sdk.GetLockOperations().GetPinnedLocks();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (LockResponse)
 response = await sdk.lock_operations.get_pinned_locks()
 ```
 
@@ -2092,7 +2092,7 @@ var response = sdk.lockOperations().getShareableLocksAsync();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<ShareableLockResponse> asynchronously
+// Returns an Array<ShareableLockResponse> asynchronously
 let response = await sdk.lockOperations().getShareableLocks()
 ```
 
@@ -2116,7 +2116,7 @@ var response = await sdk.GetLockOperations().GetShareableLocks();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (ShareableLockResponse)
 response = await sdk.lock_operations.get_shareable_locks()
 ```
 

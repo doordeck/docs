@@ -44,7 +44,7 @@ let application = PlatformOperations.CreateApplicationBuilder()
     .setCompanyName(companyName: "COMPANY_NAME")
     .setMailingAddress(mailingAddress: "COMPANY@MAIL.COM")
     .build()
-// Returns a NSUUID asynchronously
+// Returns an NSUUID asynchronously
 let response = await sdk.platform().createApplication(application: application)
 ```
 
@@ -85,7 +85,7 @@ data = CreateApplication(
   "COMPANY_NAME", 
   "COMPANY@MAIL.COM"
 )
-# Returns a str
+# Returns a str (UUID)
 response = await sdk.platform.create_application(data)
 ```
 
@@ -114,7 +114,7 @@ var response = sdk.platform().listApplicationsAsync();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<ApplicationResponse> asynchronously
+// Returns an Array<ApplicationResponse> asynchronously
 let response = await sdk.platform().listApplications()
 ```
 
@@ -138,7 +138,7 @@ var response = await sdk.GetPlatform().ListApplications();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (ApplicationResponse)
 response = await sdk.platform.list_applications()
 ```
 
@@ -151,7 +151,7 @@ response = await sdk.platform.list_applications()
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a ApplicationResponse
+// Returns an ApplicationResponse
 val response = sdk.platform().getApplication(APPLICATION_ID)
 ```
 
@@ -167,7 +167,7 @@ var response = sdk.platform().getApplicationAsync(APPLICATION_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a ApplicationResponse asynchronously
+// Returns an ApplicationResponse asynchronously
 let response = await sdk.platform().getApplication(applicationId: APPLICATION_ID)
 ```
 
@@ -191,7 +191,7 @@ var response = await sdk.GetPlatform().GetApplication(APPLICATION_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (ApplicationResponse)
 response = await sdk.platform.get_application("APPLICATION_ID")
 ```
 
@@ -215,7 +215,7 @@ sdk.platform().updateApplicationName(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationNameAsync(APPLICATION_ID, "APPLICATION_NAME");
 ```
 
@@ -234,7 +234,7 @@ await sdk.platform().updateApplicationName(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationName(
   "APPLICATION_ID", 
   "APPLICATION_NAME"
@@ -283,7 +283,7 @@ sdk.platform().updateApplicationCompanyName(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationCompanyNameAsync(APPLICATION_ID, "APPLICATION_COMPANY_NAME");
 ```
 
@@ -302,7 +302,7 @@ await sdk.platform().updateApplicationCompanyName(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationCompanyName(
   "APPLICATION_ID", 
   "APPLICATION_COMPANY_NAME"
@@ -351,7 +351,7 @@ sdk.platform().updateApplicationMailingAddress(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationMailingAddressAsync(APPLICATION_ID, "COMPANY@MAIL.COM");
 ```
 
@@ -370,7 +370,7 @@ await sdk.platform().updateApplicationMailingAddress(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationMailingAddress(
   "APPLICATION_ID", 
   "COMPANY@MAIL.COM"
@@ -419,7 +419,7 @@ sdk.platform().updateApplicationPrivacyPolicy(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationPrivacyPolicyAsync(APPLICATION_ID, PRIVACY_POLICY);
 ```
 
@@ -438,7 +438,7 @@ await sdk.platform().updateApplicationPrivacyPolicy(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationPrivacyPolicy(
   "APPLICATION_ID", 
   "PRIVACY_POLICY"
@@ -487,7 +487,7 @@ sdk.platform().updateApplicationSupportContact(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationSupportContactAsync(APPLICATION_ID, SUPPORT_CONTACT_URL);
 ```
 
@@ -506,7 +506,7 @@ await sdk.platform().updateApplicationSupportContact(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationSupportContact(
   "APPLICATION_ID", 
   "SUPPORT_CONTACT_URL"
@@ -555,7 +555,7 @@ sdk.platform().updateApplicationAppLink(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationAppLinkAsync(APPLICATION_ID, APP_LINK);
 ```
 
@@ -574,7 +574,7 @@ await sdk.platform().updateApplicationAppLink(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationAppLink(
   "APPLICATION_ID", 
   "APP_LINK"
@@ -630,7 +630,7 @@ sdk.platform().updateApplicationEmailPreferences(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 var emailPreferences = new PlatformOperations.EmailPreferences.Builder()
     .setSenderEmail("SENDER_EMAIL")
     .setSenderName("SENDER_NAME")
@@ -670,7 +670,7 @@ const emailPreferences = new com.doordeck.multiplatform.sdk.model.data.PlatformO
   .setSecondaryColour("SECONDARY_COLOR")
   .setOnlySendEssentialEmails(false)
   .build();
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationEmailPreferences(
   "APPLICATION_ID",
   emailPreferences
@@ -735,7 +735,7 @@ sdk.platform().updateApplicationLogoUrl(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().updateApplicationLogoUrlAsync(APPLICATION_ID, LOGO_URL);
 ```
 
@@ -754,7 +754,7 @@ await sdk.platform().updateApplicationLogoUrl(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().updateApplicationLogoUrl(
   "APPLICATION_ID", 
   "LOGO_URL"
@@ -804,7 +804,7 @@ sdk.platform().deleteApplication(APPLICATION_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().deleteApplicationAsync(APPLICATION_ID);
 ```
 
@@ -820,7 +820,7 @@ await sdk.platform().deleteApplication(applicationId: APPLICATION_ID)
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().deleteApplication("APPLICATION_ID");
 ```
 
@@ -901,7 +901,7 @@ var response = await sdk.GetPlatform().GetLogoUploadUrl(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (GetLogoUploadUrlResponse)
 response = await sdk.platform.get_logo_upload_url(
   "APPLICATION_ID", 
   "CONTENT_TYPE"
@@ -938,7 +938,7 @@ var key = OctetKeyPair.Builder(Curve.Ed25519, Base64URL("0ufELXg9OUjkAZUs5aGdgVb
     .algorithm(Algorithm.parse("EdDSA"))
     .keyID("90a983fd-9077-41f9-840c-7220581017f5")
     .build();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().addAuthKeyAsync(APPLICATION_ID, key);
 ```
 
@@ -973,7 +973,7 @@ const key = new com.doordeck.multiplatform.sdk.model.data.PlatformOperations.Ed2
   "Ed25519", 
   "0ufELXg9OUjkAZUs5aGdgVbz664erh8t9cTvFBHicrc"
 );
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().addAuthKey(
   "APPLICATION_ID", 
   key
@@ -1038,7 +1038,7 @@ sdk.platform().addAuthIssuer(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().addAuthIssuerAsync(APPLICATION_ID, URL);
 ```
 
@@ -1057,7 +1057,7 @@ await sdk.platform().addAuthIssuer(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().addAuthIssuer(
   "APPLICATION_ID", 
   "URL"
@@ -1106,7 +1106,7 @@ sdk.platform().deleteAuthIssuer(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().deleteAuthIssuerAsync(APPLICATION_ID, URL);
 ```
 
@@ -1125,7 +1125,7 @@ await sdk.platform().deleteAuthIssuer(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().deleteAuthIssuer(
   "APPLICATION_ID", 
   "URL"
@@ -1174,7 +1174,7 @@ sdk.platform().addCorsDomain(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().addCorsDomainAsync(APPLICATION_ID, URL);
 ```
 
@@ -1193,7 +1193,7 @@ await sdk.platform().addCorsDomain(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().addCorsDomain(
   "APPLICATION_ID", 
   "URL"
@@ -1242,7 +1242,7 @@ sdk.platform().removeCorsDomain(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().removeCorsDomainAsync(APPLICATION_ID, URL);
 ```
 
@@ -1261,7 +1261,7 @@ await sdk.platform().removeCorsDomain(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().removeCorsDomain(
   "APPLICATION_ID", 
   "URL"
@@ -1310,7 +1310,7 @@ sdk.platform().addApplicationOwner(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().addApplicationOwnerAsync(APPLICATION_ID, OWNER_ID);
 ```
 
@@ -1329,7 +1329,7 @@ await sdk.platform().addApplicationOwner(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().addApplicationOwner(
   "APPLICATION_ID", 
   "OWNER_ID"
@@ -1375,7 +1375,7 @@ sdk.platform().removeApplicationOwner(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.platform().removeApplicationOwnerAsync(APPLICATION_ID, OWNER_ID);
 ```
 
@@ -1394,7 +1394,7 @@ await sdk.platform().removeApplicationOwner(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.platform().removeApplicationOwner(
   "APPLICATION_ID", 
   "OWNER_ID"
@@ -1448,7 +1448,7 @@ var response = sdk.platform().getApplicationOwnersDetailsAsync(APPLICATION_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<ApplicationOwnerDetailsResponse> asynchronously
+// Returns an Array<ApplicationOwnerDetailsResponse> asynchronously
 let response = await sdk.platform().getApplicationOwnersDetails(applicationId: APPLICATION_ID)
 ```
 
@@ -1472,7 +1472,7 @@ var response = await sdk.GetPlatform().GetApplicationOwnersDetails(APPLICATION_I
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (ApplicationOwnerDetailsResponse)
 response = await sdk.platform.get_application_owners_details("APPLICATION_ID")
 ```
 
@@ -1501,7 +1501,7 @@ var response = sdk.platform().getApplicationUsersAsync(APPLICATION_ID);
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<ApplicationUserResponse> asynchronously
+// Returns an Array<ApplicationUserResponse> asynchronously
 let response = await sdk.platform().getApplicationUsers(
   applicationId: APPLICATION_ID,
   pageSize: 100,
@@ -1529,7 +1529,7 @@ var response = await sdk.GetPlatform().GetApplicationUsers(APPLICATION_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a list
+# Returns a list of dicts (ApplicationUserResponse)
 response = await sdk.platform.get_application_users("APPLICATION_ID")
 ```
 

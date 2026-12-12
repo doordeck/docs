@@ -67,7 +67,7 @@ var response = await sdk.GetAccountless().Login(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (TokenResponse)
 response = await sdk.accountless.login(
   "EMAIL", 
   "PASSWORD"
@@ -146,7 +146,7 @@ var response = await sdk.GetAccountless().Registration(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (TokenResponse)
 response = await sdk.accountless.registration(
   "EMAIL", 
   "PASSWORD"
@@ -170,7 +170,7 @@ sdk.accountless().verifyEmail("CODE")
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.accountless().verifyEmailAsync("CODE");
 ```
 
@@ -186,7 +186,7 @@ await sdk.accountless().verifyEmail(code: "CODE")
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.accountless().verifyEmail("CODE");
 ```
 
@@ -223,7 +223,7 @@ sdk.accountless().passwordReset("EMAIL")
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.accountless().passwordResetAsync("EMAIL");
 ```
 
@@ -239,7 +239,7 @@ await sdk.accountless().passwordReset(email: "EMAIL")
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.accountless().passwordReset("EMAIL");
 ```
 
@@ -280,7 +280,7 @@ sdk.accountless().passwordResetVerify(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.accountless().passwordResetVerifyAsync(USER_ID, "TOKEN", "PASSWORD");
 ```
 
@@ -300,7 +300,7 @@ await sdk.accountless().passwordResetVerify(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.accountless().passwordResetVerify(
   "USER_ID", 
   "TOKEN", 

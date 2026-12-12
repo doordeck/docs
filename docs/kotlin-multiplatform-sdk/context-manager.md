@@ -105,7 +105,7 @@ var apiEnvironment = sdk.GetContextManager().GetApiEnvironment();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a str
+# Returns a str (ApiEnvironment)
 apiEnvironment = sdk.context_manager.get_api_environment()
 ```
 
@@ -635,7 +635,7 @@ sdk.context_manager.set_user_id("USER_ID")
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a UUID
+// Returns a UUID?
 val userId = sdk.contextManager().getUserId()
 ```
 
@@ -643,7 +643,7 @@ val userId = sdk.contextManager().getUserId()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a UUID
+// Returns a UUID or null
 var userId = sdk.contextManager().getUserId();
 ```
 
@@ -651,7 +651,7 @@ var userId = sdk.contextManager().getUserId();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns an NSUUID
+// Returns an NSUUID?
 let userId = sdk.contextManager().getUserId()
 ```
 
@@ -659,7 +659,7 @@ let userId = sdk.contextManager().getUserId()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a string
+// Returns a Nullable<string>
 const userId = sdk.contextManager().getUserId();
 ```
 
@@ -675,7 +675,7 @@ var userId = sdk.GetContextManager().GetUserId();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a str
+# Returns a str (UUID) or None
 userId = sdk.context_manager.get_user_id()
 ```
 
@@ -842,7 +842,7 @@ Returns the stored certificate chain, or **null** when none has been set.
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a List<X509Certificate>
+// Returns a List<X509Certificate>?
 val certificateChain = sdk.contextManager().getCertificateChain()
 ```
 
@@ -850,7 +850,7 @@ val certificateChain = sdk.contextManager().getCertificateChain()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a List<X509Certificate>
+// Returns a List<X509Certificate> or null
 var certificateChain = sdk.contextManager().getCertificateChain();
 ```
 
@@ -858,7 +858,7 @@ var certificateChain = sdk.contextManager().getCertificateChain();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a [String]
+// Returns a [String]?
 let certificateChain = sdk.contextManager().getCertificateChain()
 ```
 
@@ -866,7 +866,7 @@ let certificateChain = sdk.contextManager().getCertificateChain()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a string[]
+// Returns a Nullable<string[]>
 const certificateChain = sdk.contextManager().getCertificateChain();
 ```
 
@@ -1008,7 +1008,7 @@ Returns the stored key pair, or **null** when either the public or the private k
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a KeyPair
+// Returns a KeyPair?
 val keyPair = sdk.contextManager().getKeyPair()
 ```
 
@@ -1016,7 +1016,7 @@ val keyPair = sdk.contextManager().getKeyPair()
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a KeyPair
+// Returns a KeyPair or null
 var keyPair = sdk.contextManager().getKeyPair();
 ```
 
@@ -1024,7 +1024,7 @@ var keyPair = sdk.contextManager().getKeyPair();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Crypto.KeyPair
+// Returns a Crypto.KeyPair?
 let keyPair = sdk.contextManager().getKeyPair()
 ```
 
@@ -1032,7 +1032,7 @@ let keyPair = sdk.contextManager().getKeyPair()
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Crypto.KeyPair
+// Returns a Nullable<Crypto.KeyPair>
 const keyPair = sdk.contextManager().getKeyPair();
 ```
 
@@ -1336,7 +1336,7 @@ var result = await sdk.GetContextManager().GetContextState(checkServerInvalidati
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a str
+# Returns a str (ContextState)
 result = await sdk.context_manager.get_context_state(True)
 ```
 

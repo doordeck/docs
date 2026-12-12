@@ -23,7 +23,7 @@ sdk.helper().uploadPlatformLogo(
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.helper().uploadPlatformLogoAsync(APPLICATION_ID, "CONTENT_TYPE", INPUT_STREAM);
 ```
 
@@ -43,7 +43,7 @@ await sdk.helper().uploadPlatformLogo(
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.helper().uploadPlatformLogo(
   "APPLICATION_ID", 
   "CONTENT_TYPE", 
@@ -159,7 +159,7 @@ var response = await sdk.GetHelper().AssistedLogin(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (AssistedLoginResponse)
 response = await sdk.helper.assisted_login("EMAIL", "PASSWORD")
 ```
 
@@ -243,7 +243,7 @@ var response = await sdk.GetHelper().AssistedRegisterEphemeralKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a dict
+# Returns a dict (AssistedRegisterEphemeralKeyResponse)
 response = await sdk.helper.assisted_register_ephemeral_key(
   "BASE64_PUBLIC_KEY", 
   "BASE64_PRIVATE_KEY"

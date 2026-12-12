@@ -66,7 +66,7 @@ var keyPair = sdk.GetCryptoManager().GenerateKeyPair();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a SimpleNamespace
+# Returns a SimpleNamespace with publicKey and privateKey (base64 str)
 keyPair = sdk.crypto_manager.generate_key_pair()
 ```
 
