@@ -1152,7 +1152,7 @@ var result = sdk.GetContextManager().IsKeyPairVerified();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-result = sdk.context_manager.is_key_pair_verified()
+# Not implemented yet
 ```
 
 </TabItem>
@@ -1252,7 +1252,8 @@ sdk.contextManager().setOperationContext(
   "USER_ID", 
   USER_CERTIFICATE_CHAIN_LIST, 
   PUBLIC_KEY, 
-  PRIVATE_KEY
+  PRIVATE_KEY, 
+  true
 );
 ```
 

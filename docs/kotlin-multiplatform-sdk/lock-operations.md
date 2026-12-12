@@ -230,7 +230,7 @@ response = await sdk.lock_operations.get_users_for_lock("LOCK_ID")
 
 ```kotlin showLineNumbers
 // Returns a LockUserResponse
-val response = sdk.lockOperations().getLocksForUser(LOCK_ID)
+val response = sdk.lockOperations().getLocksForUser(USER_ID)
 ```
 
 </TabItem>
@@ -238,7 +238,7 @@ val response = sdk.lockOperations().getLocksForUser(LOCK_ID)
 
 ```java showLineNumbers
 // Returns a CompletableFuture<LockUserResponse>
-var response = sdk.lockOperations().getLocksForUserAsync(LOCK_ID);
+var response = sdk.lockOperations().getLocksForUserAsync(USER_ID);
 ```
 
 </TabItem>
@@ -246,7 +246,7 @@ var response = sdk.lockOperations().getLocksForUserAsync(LOCK_ID);
 
 ```swift showLineNumbers
 // Returns a LockUserResponse asynchronously
-let response = await sdk.lockOperations().getLocksForUser(lockId: LOCK_ID)
+let response = await sdk.lockOperations().getLocksForUser(userId: USER_ID)
 ```
 
 </TabItem>
@@ -254,7 +254,7 @@ let response = await sdk.lockOperations().getLocksForUser(lockId: LOCK_ID)
 
 ```js showLineNumbers
 // Returns a Promise<LockUserResponse>
-const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getLocksForUser("LOCK_ID");
+const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getLocksForUser("USER_ID");
 ```
 
 </TabItem>
