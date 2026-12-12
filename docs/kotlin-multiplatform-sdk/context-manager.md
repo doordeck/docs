@@ -44,14 +44,14 @@ sdk.contextManager().setApiEnvironment("PROD");
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+sdk.GetContextManager().SetApiEnvironment(ApiEnvironment.PROD);
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -106,7 +106,7 @@ var apiEnvironment = sdk.GetContextManager().GetApiEnvironment();
 
 ```python showLineNumbers
 # Returns a str
-apiEnvironment = sdk.contextManager.get_api_environment()
+apiEnvironment = sdk.context_manager.get_api_environment()
 ```
 
 </TabItem>
@@ -158,7 +158,7 @@ sdk.GetContextManager().SetCloudAuthToken("AUTH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_cloud_auth_token("AUTH_TOKEN")
+sdk.context_manager.set_cloud_auth_token("AUTH_TOKEN")
 ```
 
 </TabItem>
@@ -205,7 +205,7 @@ var token = sdk.GetContextManager().GetCloudAuthToken();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-token = sdk.contextManager.get_cloud_auth_token()
+token = sdk.context_manager.get_cloud_auth_token()
 ```
 
 </TabItem>
@@ -266,8 +266,8 @@ var result = await sdk.GetContextManager().IsCloudAuthTokenInvalidOrExpired(chec
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-result = await sdk.contextManager.is_cloud_auth_token_invalid_or_expired(True)
+# Returns a bool
+result = await sdk.context_manager.is_cloud_auth_token_invalid_or_expired(True)
 ```
 
 </TabItem>
@@ -323,7 +323,7 @@ sdk.GetContextManager().SetCloudRefreshToken("REFRESH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_cloud_refresh_token("REFRESH_TOKEN")
+sdk.context_manager.set_cloud_refresh_token("REFRESH_TOKEN")
 ```
 
 </TabItem>
@@ -370,7 +370,7 @@ var token = sdk.GetContextManager().GetCloudRefreshToken();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-token = sdk.contextManager.get_cloud_refresh_token()
+token = sdk.context_manager.get_cloud_refresh_token()
 ```
 
 </TabItem>
@@ -421,7 +421,7 @@ sdk.GetContextManager().SetFusionHost("http://localhost:27700");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_fusion_host("http://localhost:27700")
+sdk.context_manager.set_fusion_host("http://localhost:27700")
 ```
 
 </TabItem>
@@ -476,7 +476,7 @@ var fusionHost = sdk.GetContextManager().GetFusionHost();
 
 ```python showLineNumbers
 # Returns a str
-fusionHost = sdk.contextManager.get_fusion_host()
+fusionHost = sdk.context_manager.get_fusion_host()
 ```
 
 </TabItem>
@@ -525,7 +525,7 @@ sdk.GetContextManager().SetFusionAuthToken("FUSION_AUTH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_fusion_auth_token("FUSION_AUTH_TOKEN")
+sdk.context_manager.set_fusion_auth_token("FUSION_AUTH_TOKEN")
 ```
 
 </TabItem>
@@ -572,7 +572,7 @@ var token = sdk.GetContextManager().GetFusionAuthToken();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-token = sdk.contextManager.get_fusion_auth_token()
+token = sdk.context_manager.get_fusion_auth_token()
 ```
 
 </TabItem>
@@ -623,7 +623,7 @@ sdk.GetContextManager().SetUserId(USER_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_user_id("USER_ID")
+sdk.context_manager.set_user_id("USER_ID")
 ```
 
 </TabItem>
@@ -667,7 +667,7 @@ const userId = sdk.contextManager().getUserId();
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns a Guid
+// Returns a Guid?
 var userId = sdk.GetContextManager().GetUserId();
 ```
 
@@ -676,7 +676,7 @@ var userId = sdk.GetContextManager().GetUserId();
 
 ```python showLineNumbers
 # Returns a str
-userId = sdk.contextManager.get_user_id()
+userId = sdk.context_manager.get_user_id()
 ```
 
 </TabItem>
@@ -726,7 +726,7 @@ sdk.GetContextManager().SetUserEmail("EMAIL");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_user_email("EMAIL")
+sdk.context_manager.set_user_email("EMAIL")
 ```
 
 </TabItem>
@@ -773,7 +773,7 @@ var email = sdk.GetContextManager().GetUserEmail();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-email = sdk.contextManager.get_user_email()
+email = sdk.context_manager.get_user_email()
 ```
 
 </TabItem>
@@ -821,14 +821,14 @@ sdk.contextManager().setCertificateChain(USER_CERTIFICATE_CHAIN_LIST);
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+sdk.GetContextManager().SetCertificateChain(USER_CERTIFICATE_CHAIN);
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -874,14 +874,15 @@ const certificateChain = sdk.contextManager().getCertificateChain();
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+// Returns a List<X509Certificate>?
+var certificateChain = sdk.GetContextManager().GetCertificateChain();
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -931,7 +932,7 @@ var result = sdk.GetContextManager().IsCertificateChainInvalidOrExpired();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-result = sdk.contextManager.is_certificate_chain_invalid_or_expired()
+result = sdk.context_manager.is_certificate_chain_invalid_or_expired()
 ```
 
 </TabItem>
@@ -983,14 +984,17 @@ sdk.contextManager().setKeyPair(PUBLIC_KEY, PRIVATE_KEY);
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+sdk.GetContextManager().SetKeyPair(
+  publicKey: PUBLIC_KEY, 
+  privateKey: PRIVATE_KEY
+);
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -1036,14 +1040,15 @@ const keyPair = sdk.contextManager().getKeyPair();
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+// Returns a KeyPair?
+var keyPair = sdk.GetContextManager().GetKeyPair();
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -1091,14 +1096,14 @@ sdk.contextManager().setKeyPairVerified(PUBLIC_KEY);
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Not implemented yet
+sdk.GetContextManager().SetKeyPairVerified(PUBLIC_KEY);
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-// Not implemented yet
+# Not implemented yet
 ```
 
 </TabItem>
@@ -1147,7 +1152,7 @@ var result = sdk.GetContextManager().IsKeyPairVerified();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-result = sdk.contextManager.is_key_pair_verified()
+result = sdk.context_manager.is_key_pair_verified()
 ```
 
 </TabItem>
@@ -1196,7 +1201,7 @@ var result = sdk.GetContextManager().IsKeyPairValid();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-result = sdk.contextManager.is_key_pair_valid()
+result = sdk.context_manager.is_key_pair_valid()
 ```
 
 </TabItem>
@@ -1259,7 +1264,8 @@ sdk.GetContextManager().SetOperationContext(
   userId: USER_ID, 
   certificateChain: USER_CERTIFICATE_CHAIN, 
   publicKey: PUBLIC_KEY, 
-  privateKey: PRIVATE_KEY
+  privateKey: PRIVATE_KEY, 
+  isKeyPairVerified: true
 );
 ```
 
@@ -1267,7 +1273,7 @@ sdk.GetContextManager().SetOperationContext(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.set_operation_context(
+sdk.context_manager.set_operation_context(
   "USER_ID", 
   "USER_CERTIFICATE_CHAIN_AS_STRING", 
   "BASE64_PUBLIC_KEY", 
@@ -1330,8 +1336,8 @@ var result = await sdk.GetContextManager().GetContextState(checkServerInvalidati
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-result = await sdk.contextManager.get_context_state(True)
+# Returns a str
+result = await sdk.context_manager.get_context_state(True)
 ```
 
 </TabItem>
@@ -1380,7 +1386,7 @@ sdk.GetContextManager().ClearContext();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk.contextManager.clear_context()
+sdk.context_manager.clear_context()
 ```
 
 </TabItem>

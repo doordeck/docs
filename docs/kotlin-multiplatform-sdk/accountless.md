@@ -67,7 +67,7 @@ var response = await sdk.GetAccountless().Login(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.accountless.login(
   "EMAIL", 
   "PASSWORD"
@@ -146,7 +146,7 @@ var response = await sdk.GetAccountless().Registration(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.accountless.registration(
   "EMAIL", 
   "PASSWORD"
@@ -202,7 +202,7 @@ await sdk.GetAccountless().VerifyEmail("CODE");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.accountless.verify_email("CODE")
 ```
 
@@ -255,7 +255,7 @@ await sdk.GetAccountless().PasswordReset("EMAIL");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.accountless.password_reset("EMAIL")
 ```
 
@@ -324,7 +324,7 @@ await sdk.GetAccountless().PasswordResetVerify(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.accountless.password_reset_verify(
   "USER_ID", 
   "TOKEN", 

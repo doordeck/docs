@@ -65,7 +65,7 @@ var response = await sdk.GetFusion().Login(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.fusion.login(
   "EMAIL", 
   "PASSWORD"
@@ -121,7 +121,7 @@ var response = await sdk.GetFusion().GetIntegrationType();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.fusion.get_integration_type()
 ```
 
@@ -174,7 +174,7 @@ var response = await sdk.GetFusion().GetIntegrationConfiguration("CONTROLLER_TYP
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.fusion.get_integration_configuration("CONTROLLER_TYPE")
 ```
 
@@ -235,7 +235,7 @@ await com.doordeck.multiplatform.sdk.api.fusion().enableDoor(
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-var controller = new DemoController();
+var controller = new DemoController { Port = 8080 };
 // Returns a Task<object>
 await sdk.GetFusion().EnableDoor(
   name: "NAME", 
@@ -248,8 +248,10 @@ await sdk.GetFusion().EnableDoor(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-controller = DemoController(8080)
-# Returns a Future[SimpleNamespace]
+from doordeck_headless_sdk.models import DemoController
+
+controller = DemoController(port=8080)
+# Returns None
 await sdk.fusion.enable_door(
   "NAME", 
   "SITE_ID", 
@@ -306,7 +308,7 @@ await sdk.GetFusion().DeleteDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.delete_door("DEVICE_ID")
 ```
 
@@ -359,7 +361,7 @@ var response = await sdk.GetFusion().GetDoorStatus(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.fusion.get_door_status("DEVICE_ID")
 ```
 
@@ -412,7 +414,7 @@ await sdk.GetFusion().StartDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.start_door("DEVICE_ID")
 ```
 
@@ -465,7 +467,7 @@ await sdk.GetFusion().StopDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.stop_door("DEVICE_ID")
 ```
 

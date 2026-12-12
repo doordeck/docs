@@ -67,7 +67,7 @@ var keyPair = sdk.GetCryptoManager().GenerateKeyPair();
 
 ```python showLineNumbers
 # Returns a SimpleNamespace
-keyPair = sdk.cryptoManager.generate_key_pair()
+keyPair = sdk.crypto_manager.generate_key_pair()
 ```
 
 </TabItem>

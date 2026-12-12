@@ -49,8 +49,8 @@ var response = await sdk.GetLockOperations().GetSingleLock(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_single_lock("LOCK_ID")
+# Returns a dict
+response = await sdk.lock_operations.get_single_lock("LOCK_ID")
 ```
 
 </TabItem>
@@ -98,7 +98,7 @@ const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getLo
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns a Task<List<LockAuditTrailResponse>>
+// Returns a Task<List<AuditResponse>>
 var response = await sdk.GetLockOperations().GetLockAuditTrail(LOCK_ID);
 ```
 
@@ -106,8 +106,8 @@ var response = await sdk.GetLockOperations().GetLockAuditTrail(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_lock_audit_trail("LOCK_ID")
+# Returns a list
+response = await sdk.lock_operations.get_lock_audit_trail("LOCK_ID")
 ```
 
 </TabItem>
@@ -163,8 +163,8 @@ var response = await sdk.GetLockOperations().GetAuditForUser(USER_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_audit_for_user("USER_ID")
+# Returns a list
+response = await sdk.lock_operations.get_audit_for_user("USER_ID")
 ```
 
 </TabItem>
@@ -216,8 +216,8 @@ var response = await sdk.GetLockOperations().GetUsersForLock(LOCK_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_users_for_lock("LOCK_ID")
+# Returns a list
+response = await sdk.lock_operations.get_users_for_lock("LOCK_ID")
 ```
 
 </TabItem>
@@ -262,15 +262,15 @@ const response = await com.doordeck.multiplatform.sdk.api.lockOperations().getLo
 
 ```csharp showLineNumbers
 // Returns a Task<LockUserResponse>
-var response = await sdk.GetLockOperations().GetLocksForUser(LOCK_ID);
+var response = await sdk.GetLockOperations().GetLocksForUser(USER_ID);
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_locks_for_user("LOCK_ID")
+# Returns a dict
+response = await sdk.lock_operations.get_locks_for_user("USER_ID")
 ```
 
 </TabItem>
@@ -334,8 +334,8 @@ await sdk.GetLockOperations().UpdateLockName(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_lock_name(
+# Returns None
+await sdk.lock_operations.update_lock_name(
   "LOCK_ID", 
   "LOCK_NAME"
 )
@@ -402,8 +402,8 @@ await sdk.GetLockOperations().UpdateLockFavourite(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_lock_favourite(
+# Returns None
+await sdk.lock_operations.update_lock_favourite(
   "LOCK_ID", 
   True
 )
@@ -470,8 +470,8 @@ await sdk.GetLockOperations().UpdateLockSettingDefaultName(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_lock_setting_default_name(
+# Returns None
+await sdk.lock_operations.update_lock_setting_default_name(
   "LOCK_ID", 
   "LOCK_NAME"
 )
@@ -538,8 +538,8 @@ await sdk.GetLockOperations().SetLockSettingPermittedAddresses(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.set_lock_setting_permitted_addresses(
+# Returns None
+await sdk.lock_operations.set_lock_setting_permitted_addresses(
   "LOCK_ID", 
   ["PERMITTED_ADDRESS"]
 )
@@ -606,8 +606,8 @@ await sdk.GetLockOperations().UpdateLockSettingHidden(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_lock_setting_hidden(
+# Returns None
+await sdk.lock_operations.update_lock_setting_hidden(
   "LOCK_ID", 
   True
 )
@@ -704,14 +704,16 @@ await sdk.GetLockOperations().SetLockSettingTimeRestrictions(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-timeRequirement = doordeck_headless_sdk.TimeRequirement(
+from doordeck_headless_sdk.models import TimeRequirement
+
+timeRequirement = TimeRequirement(
   "START_HH_MM", 
   "END_HH_MM", 
   "TIMEZONE", 
   ["MONDAY"]
 )
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.set_lock_setting_time_restrictions(
+# Returns None
+await sdk.lock_operations.set_lock_setting_time_restrictions(
   "LOCK_ID", 
   [timeRequirement]
 )
@@ -803,13 +805,15 @@ await sdk.GetLockOperations().UpdateLockSettingLocationRestrictions(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-locationRequirement = doordeck_headless_sdk.LocationRequirement(
+from doordeck_headless_sdk.models import LocationRequirement
+
+locationRequirement = LocationRequirement(
   LATITUDE, 
   LONGITUDE, 
   True
 )
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_lock_setting_location_restrictions(
+# Returns None
+await sdk.lock_operations.update_lock_setting_location_restrictions(
   "LOCK_ID", 
   locationRequirement
 )
@@ -880,8 +884,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key(
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key(
   "USER_EMAIL", 
   False
 )
@@ -936,8 +940,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByEmail("USER_EMAIL
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_email("USER_EMAIL")
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key_by_email("USER_EMAIL")
 ```
 
 </TabItem>
@@ -989,8 +993,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByTelephone("USER_T
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_telephone("USER_TELEPHONE")
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key_by_telephone("USER_TELEPHONE")
 ```
 
 </TabItem>
@@ -1042,8 +1046,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByLocalKey("USER_LO
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_local_key("USER_LOCAL_KEY")
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key_by_local_key("USER_LOCAL_KEY")
 ```
 
 </TabItem>
@@ -1095,8 +1099,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByForeignKey("USER_
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_foreign_key("USER_FOREIGN_KEY")
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key_by_foreign_key("USER_FOREIGN_KEY")
 ```
 
 </TabItem>
@@ -1148,8 +1152,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByIdentity("USER_ID
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_identity("USER_IDENTITY")
+# Returns a dict
+response = await sdk.lock_operations.get_user_public_key_by_identity("USER_IDENTITY")
 ```
 
 </TabItem>
@@ -1201,8 +1205,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByEmails(["USER_EMA
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_emails(["USER_EMAIL", "USER_EMAIL"])
+# Returns a list
+response = await sdk.lock_operations.get_user_public_key_by_emails(["USER_EMAIL", "USER_EMAIL"])
 ```
 
 </TabItem>
@@ -1254,8 +1258,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByTelephones(["USER
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_telephones(["USER_TELEPHONE", "USER_TELEPHONE"])
+# Returns a list
+response = await sdk.lock_operations.get_user_public_key_by_telephones(["USER_TELEPHONE", "USER_TELEPHONE"])
 ```
 
 </TabItem>
@@ -1307,8 +1311,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByLocalKeys(["USER_
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_local_keys(["USER_LOCAL_KEY", "USER_LOCAL_KEY"])
+# Returns a list
+response = await sdk.lock_operations.get_user_public_key_by_local_keys(["USER_LOCAL_KEY", "USER_LOCAL_KEY"])
 ```
 
 </TabItem>
@@ -1360,8 +1364,8 @@ var response = await sdk.GetLockOperations().GetUserPublicKeyByForeignKeys(["USE
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_user_public_key_by_foreign_keys(["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"])
+# Returns a list
+response = await sdk.lock_operations.get_user_public_key_by_foreign_keys(["USER_FOREIGN_KEY", "USER_FOREIGN_KEY"])
 ```
 
 </TabItem>
@@ -1440,10 +1444,12 @@ await sdk.GetLockOperations().Unlock(new UnlockOperation(new BaseOperation(LOCK_
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.unlock(
-  doordeck_headless_sdk.UnlockOperation(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID")
+from doordeck_headless_sdk.models import UnlockOperation, BaseOperation
+
+# Returns None
+await sdk.lock_operations.unlock(
+  UnlockOperation(
+    BaseOperation("LOCK_ID")
   )
 )
 ```
@@ -1553,11 +1559,13 @@ await sdk.GetLockOperations().ShareLock(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.share_lock(
-  doordeck_headless_sdk.ShareLockOperation(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID"),
-    doordeck_headless_sdk.ShareLock(
+from doordeck_headless_sdk.models import ShareLockOperation, BaseOperation, ShareLock
+
+# Returns None
+await sdk.lock_operations.share_lock(
+  ShareLockOperation(
+    BaseOperation("LOCK_ID"),
+    ShareLock(
       "TARGET_USER_ID", 
       "TARGET_USER_ROLE", 
       "BASE64_TARGET_PUBLIC_KEY"
@@ -1674,11 +1682,13 @@ await sdk.GetLockOperations().BatchShareLock(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.batch_share_lock(
-  doordeck_headless_sdk.BatchShareLockOperation(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID"),
-    [doordeck_headless_sdk.ShareLock(
+from doordeck_headless_sdk.models import BatchShareLockOperation, BaseOperation, ShareLock
+
+# Returns None
+await sdk.lock_operations.batch_share_lock(
+  BatchShareLockOperation(
+    BaseOperation("LOCK_ID"),
+    [ShareLock(
       "TARGET_USER_ID",
       "TARGET_USER_ROLE",
       "BASE64_TARGET_PUBLIC_KEY"
@@ -1772,10 +1782,12 @@ await sdk.GetLockOperations().RevokeAccessToLock(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.revoke_access_to_lock(
-  doordeck_headless_sdk.RevokeAccessToLockOperation(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID"),
+from doordeck_headless_sdk.models import RevokeAccessToLockOperation, BaseOperation
+
+# Returns None
+await sdk.lock_operations.revoke_access_to_lock(
+  RevokeAccessToLockOperation(
+    BaseOperation("LOCK_ID"),
     ["USER_ID"]
   )
 )
@@ -1866,10 +1878,12 @@ await sdk.GetLockOperations().UpdateSecureSettingUnlockDuration(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_secure_setting_unlock_duration(
-  doordeck_headless_sdk.UpdateSecureSettingUnlockDuration(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID"),
+from doordeck_headless_sdk.models import UpdateSecureSettingUnlockDuration, BaseOperation
+
+# Returns None
+await sdk.lock_operations.update_secure_setting_unlock_duration(
+  UpdateSecureSettingUnlockDuration(
+    BaseOperation("LOCK_ID"),
     UNLOCK_DURATION
   )
 )
@@ -1984,11 +1998,13 @@ await sdk.GetLockOperations().UpdateSecureSettingUnlockBetween(unlockBetween);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-await sdk.lockOperations.update_secure_setting_unlock_between(
-  doordeck_headless_sdk.UpdateSecureSettingUnlockBetween(
-    doordeck_headless_sdk.BaseOperation("LOCK_ID"),
-    doordeck_headless_sdk.UnlockBetween(
+from doordeck_headless_sdk.models import UpdateSecureSettingUnlockBetween, BaseOperation, UnlockBetween
+
+# Returns None
+await sdk.lock_operations.update_secure_setting_unlock_between(
+  UpdateSecureSettingUnlockBetween(
+    BaseOperation("LOCK_ID"),
+    UnlockBetween(
       "START_HH_MM", 
       "END_HH_MM", 
       "TIMEZONE",
@@ -2047,8 +2063,8 @@ var response = await sdk.GetLockOperations().GetPinnedLocks();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_pinned_locks()
+# Returns a list
+response = await sdk.lock_operations.get_pinned_locks()
 ```
 
 </TabItem>
@@ -2100,8 +2116,8 @@ var response = await sdk.GetLockOperations().GetShareableLocks();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-response = await sdk.lockOperations.get_shareable_locks()
+# Returns a list
+response = await sdk.lock_operations.get_shareable_locks()
 ```
 
 </TabItem>

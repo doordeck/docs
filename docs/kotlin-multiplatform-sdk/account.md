@@ -61,7 +61,7 @@ var response = await sdk.GetAccount().RefreshToken("REFRESH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.account.refresh_token("REFRESH_TOKEN")
 ```
 
@@ -119,7 +119,7 @@ await sdk.GetAccount().Logout();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.logout()
 ```
 
@@ -191,7 +191,7 @@ var response = await sdk.GetAccount().RegisterEphemeralKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.account.register_ephemeral_key(
   "BASE64_PUBLIC_KEY", 
   "BASE64_PRIVATE_KEY"
@@ -259,7 +259,7 @@ var response = await sdk.GetAccount().RegisterEphemeralKeyWithSecondaryAuthentic
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.account.register_ephemeral_key_with_secondary_authentication("BASE64_PUBLIC_KEY")
 ```
 
@@ -334,7 +334,7 @@ var response = await sdk.GetAccount().VerifyEphemeralKeyRegistration(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.account.verify_ephemeral_key_registration(
   "CODE", 
   "BASE64_PUBLIC_KEY", 
@@ -395,7 +395,7 @@ await sdk.GetAccount().ReverifyEmail();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.reverify_email()
 ```
 
@@ -464,7 +464,7 @@ await sdk.GetAccount().ChangePassword(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.change_password(
   "OLD_PASSWORD", 
   "NEW_PASSWORD"
@@ -520,7 +520,7 @@ var response = await sdk.GetAccount().GetUserDetails();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.account.get_user_details()
 ```
 
@@ -573,7 +573,7 @@ await sdk.GetAccount().UpdateUserDetails("DISPLAY_NAME");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.update_user_details("DISPLAY_NAME")
 ```
 
@@ -636,7 +636,7 @@ await sdk.GetAccount().DeleteAccount();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.account.delete_account()
 ```
 

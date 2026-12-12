@@ -93,8 +93,13 @@ The Windows artifacts for C# are available on [NuGet](https://www.nuget.org/pack
 ```shell title="Shell"
 dotnet add package Doordeck.Headless.Sdk
 ```
+
+The package contains a managed wrapper together with the native `Doordeck.Headless.Sdk.dll`, which is deployed
+automatically next to your application.
+
 :::info[Requirements]
-* .NET 9 or higher, with unsafe code enabled.
+* .NET 10 or higher.
+* Windows x64.
 :::
 
 </TabItem>
@@ -105,8 +110,14 @@ The Windows artifacts for Python are available on [PyPi](https://pypi.org/projec
 ```shell title="Shell"
 pip install doordeck-headless-sdk
 ```
+
+The package is pure Python: it loads the bundled native `Doordeck.Headless.Sdk.dll` through `ctypes`, so it does
+not depend on a specific CPython build and needs no compiler. To load the native library from another location,
+set the `DOORDECK_SDK_LIBRARY` environment variable to its path.
+
 :::info[Requirements]
-* Python 3.13.2.
+* Python 3.10 or higher.
+* Windows x64.
 :::
 
 </TabItem>

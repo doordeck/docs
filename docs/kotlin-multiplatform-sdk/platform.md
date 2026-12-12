@@ -78,12 +78,14 @@ var response = await sdk.GetPlatform().CreateApplication(data);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-data = doordeck_headless_sdk.CreateApplication(
+from doordeck_headless_sdk.models import CreateApplication
+
+data = CreateApplication(
   "APPLICATION_NAME", 
   "COMPANY_NAME", 
   "COMPANY@MAIL.COM"
 )
-# Returns a Future[SimpleNamespace]
+# Returns a str
 response = await sdk.platform.create_application(data)
 ```
 
@@ -136,7 +138,7 @@ var response = await sdk.GetPlatform().ListApplications();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.platform.list_applications()
 ```
 
@@ -189,7 +191,7 @@ var response = await sdk.GetPlatform().GetApplication(APPLICATION_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.platform.get_application("APPLICATION_ID")
 ```
 
@@ -254,7 +256,7 @@ await sdk.GetPlatform().UpdateApplicationName(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_name(
   "APPLICATION_ID", 
   "APPLICATION_NAME"
@@ -322,7 +324,7 @@ await sdk.GetPlatform().UpdateApplicationCompanyName(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_company_name(
   "APPLICATION_ID", 
   "APPLICATION_COMPANY_NAME"
@@ -390,7 +392,7 @@ await sdk.GetPlatform().UpdateApplicationMailingAddress(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_mailing_address(
   "APPLICATION_ID", 
   "COMPANY@MAIL.COM"
@@ -458,7 +460,7 @@ await sdk.GetPlatform().UpdateApplicationPrivacyPolicy(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_privacy_policy(
   "APPLICATION_ID", 
   "PRIVACY_POLICY"
@@ -526,7 +528,7 @@ await sdk.GetPlatform().UpdateApplicationSupportContact(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_support_contact(
   "APPLICATION_ID", 
   "SUPPORT_CONTACT_URL"
@@ -594,7 +596,7 @@ await sdk.GetPlatform().UpdateApplicationAppLink(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_app_link(
   "APPLICATION_ID", 
   "APP_LINK"
@@ -697,14 +699,16 @@ await sdk.GetPlatform().UpdateApplicationEmailPreferences(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-emailPreferences = doordeck_headless_sdk.EmailPreferences(
+from doordeck_headless_sdk.models import EmailPreferences
+
+emailPreferences = EmailPreferences(
   "SENDER_EMAIL", 
   "SENDER_NAME", 
   "PRIMARY_COLOR", 
   "SECONDARY_COLOR", 
   False
 )
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_email_preferences(
   "APPLICATION_ID", 
   emailPreferences
@@ -772,7 +776,7 @@ await sdk.GetPlatform().UpdateApplicationLogoUrl(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.update_application_logo_url(
   "APPLICATION_ID", 
   "LOGO_URL"
@@ -832,7 +836,7 @@ await sdk.GetPlatform().DeleteApplication(APPLICATION_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.delete_application("APPLICATION_ID")
 ```
 
@@ -897,7 +901,7 @@ var response = await sdk.GetPlatform().GetLogoUploadUrl(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.platform.get_logo_upload_url(
   "APPLICATION_ID", 
   "CONTENT_TYPE"
@@ -998,8 +1002,10 @@ await sdk.GetPlatform().AddAuthKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
-key = doordeck_headless_sdk.Ed25519Key(
+from doordeck_headless_sdk.models import Ed25519Key
+
+# Returns None
+key = Ed25519Key(
   "sig", 
   "90a983fd-9077-41f9-840c-7220581017f5", 
   "EdDSA",
@@ -1073,7 +1079,7 @@ await sdk.GetPlatform().AddAuthIssuer(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.add_auth_issuer(
   "APPLICATION_ID", 
   "URL"
@@ -1141,7 +1147,7 @@ await sdk.GetPlatform().DeleteAuthIssuer(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.delete_auth_issuer(
   "APPLICATION_ID", 
   "URL"
@@ -1209,7 +1215,7 @@ await sdk.GetPlatform().AddCorsDomain(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.add_cors_domain(
   "APPLICATION_ID", 
   "URL"
@@ -1277,7 +1283,7 @@ await sdk.GetPlatform().RemoveCorsDomain(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.remove_cors_domain(
   "APPLICATION_ID", 
   "URL"
@@ -1345,7 +1351,7 @@ await sdk.GetPlatform().AddApplicationOwner(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.add_application_owner("APPLICATION_ID", "OWNER_ID")
 ```
 
@@ -1410,7 +1416,7 @@ await sdk.GetPlatform().RemoveApplicationOwner(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.platform.remove_application_owner(
   "APPLICATION_ID", 
   "OWNER_ID"
@@ -1466,7 +1472,7 @@ var response = await sdk.GetPlatform().GetApplicationOwnersDetails(APPLICATION_I
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.platform.get_application_owners_details("APPLICATION_ID")
 ```
 
@@ -1523,7 +1529,7 @@ var response = await sdk.GetPlatform().GetApplicationUsers(APPLICATION_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.platform.get_application_users("APPLICATION_ID")
 ```
 

@@ -67,7 +67,7 @@ await sdk.GetHelper().UploadPlatformLogo(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.helper.upload_platform_logo(
   "APPLICATION_ID", 
   "CONTENT_TYPE", 
@@ -159,7 +159,7 @@ var response = await sdk.GetHelper().AssistedLogin(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.helper.assisted_login("EMAIL", "PASSWORD")
 ```
 
@@ -243,7 +243,7 @@ var response = await sdk.GetHelper().AssistedRegisterEphemeralKey(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.helper.assisted_register_ephemeral_key(
   "BASE64_PUBLIC_KEY", 
   "BASE64_PRIVATE_KEY"

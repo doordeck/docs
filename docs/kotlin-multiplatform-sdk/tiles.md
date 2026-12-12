@@ -49,7 +49,7 @@ var response = await sdk.GetTiles().GetLocksBelongingToTile(TILE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict
 response = await sdk.tiles.get_locks_belonging_to_tile("TILE_ID")
 ```
 
@@ -118,7 +118,7 @@ await sdk.GetTiles().AssociateMultipleLocks(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.tiles.associate_multiple_locks(
   "TILE_ID", 
   "SITE_ID", 

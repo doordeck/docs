@@ -49,7 +49,7 @@ var response = await sdk.GetSites().ListSites();
 <TabItem value="python" label="Python">
 
 ```python 
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.sites.list_sites()
 ```
 
@@ -102,7 +102,7 @@ var response = await sdk.GetSites().GetLocksForSite(SITE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.sites.get_locks_for_site("SITE_ID")
 ```
 
@@ -155,7 +155,7 @@ var response = await sdk.GetSites().GetUsersForSite(SITE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list
 response = await sdk.sites.get_users_for_site("SITE_ID")
 ```
 
