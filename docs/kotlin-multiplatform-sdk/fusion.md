@@ -65,7 +65,7 @@ var response = await sdk.GetFusion().Login(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (FusionLoginResponse)
 response = await sdk.fusion.login(
   "EMAIL", 
   "PASSWORD"
@@ -81,7 +81,7 @@ response = await sdk.fusion.login(
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin showLineNumbers
-// Returns a IntegrationTypeResponse
+// Returns an IntegrationTypeResponse
 val response = sdk.fusion().getIntegrationType()
 ```
 
@@ -97,7 +97,7 @@ var response = sdk.fusion().getIntegrationTypeAsync();
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a IntegrationTypeResponse asynchronously
+// Returns an IntegrationTypeResponse asynchronously
 let response = await sdk.fusion().getIntegrationType()
 ```
 
@@ -121,7 +121,7 @@ var response = await sdk.GetFusion().GetIntegrationType();
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (IntegrationTypeResponse)
 response = await sdk.fusion.get_integration_type()
 ```
 
@@ -150,7 +150,7 @@ var response = sdk.fusion().getIntegrationConfigurationAsync("CONTROLLER_TYPE");
 <TabItem value="swift" label="Swift">
 
 ```swift showLineNumbers
-// Returns a Array<IntegrationConfigurationResponse> asynchronously
+// Returns an Array<IntegrationConfigurationResponse> asynchronously
 let response = await sdk.fusion().getIntegrationConfiguration(type: "CONTROLLER_TYPE")
 ```
 
@@ -174,7 +174,7 @@ var response = await sdk.GetFusion().GetIntegrationConfiguration("CONTROLLER_TYP
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a list of dicts (IntegrationConfigurationResponse)
 response = await sdk.fusion.get_integration_configuration("CONTROLLER_TYPE")
 ```
 
@@ -201,7 +201,7 @@ sdk.fusion().enableDoor(
 
 ```java showLineNumbers
 var controller = new FusionOperations.DemoController();
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.fusion().enableDoorAsync("NAME", SITE_ID, controller);
 ```
 
@@ -223,7 +223,7 @@ await sdk.fusion().enableDoor(
 
 ```js showLineNumbers
 const controller = new com.doordeck.multiplatform.sdk.model.data.FusionOperations.DemoController(8080);
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.fusion().enableDoor(
   "NAME", 
   "SITE_ID", 
@@ -235,7 +235,7 @@ await com.doordeck.multiplatform.sdk.api.fusion().enableDoor(
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-var controller = new DemoController();
+var controller = new DemoController { Port = 8080 };
 // Returns a Task<object>
 await sdk.GetFusion().EnableDoor(
   name: "NAME", 
@@ -248,8 +248,10 @@ await sdk.GetFusion().EnableDoor(
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-controller = DemoController(8080)
-# Returns a Future[SimpleNamespace]
+from doordeck_headless_sdk.models import DemoController
+
+controller = DemoController(port=8080)
+# Returns None
 await sdk.fusion.enable_door(
   "NAME", 
   "SITE_ID", 
@@ -274,7 +276,7 @@ sdk.fusion().deleteDoor(DEVICE_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.fusion().deleteDoorAsync(DEVICE_ID);
 ```
 
@@ -290,7 +292,7 @@ await sdk.fusion().deleteDoor(deviceId: DEVICE_ID)
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.fusion().deleteDoor("DEVICE_ID");
 ```
 
@@ -298,7 +300,7 @@ await com.doordeck.multiplatform.sdk.api.fusion().deleteDoor("DEVICE_ID");
 <TabItem value="csharp" label="C#">
 
 ```csharp showLineNumbers
-// Returns Task<object>
+// Returns a Task<object>
 await sdk.GetFusion().DeleteDoor(DEVICE_ID);
 ```
 
@@ -306,7 +308,7 @@ await sdk.GetFusion().DeleteDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.delete_door("DEVICE_ID")
 ```
 
@@ -327,7 +329,7 @@ val response = sdk.fusion().getDoorStatus(DEVICE_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns CompletableFuture<DoorStateResponse>
+// Returns a CompletableFuture<DoorStateResponse>
 var response = sdk.fusion().getDoorStatusAsync(DEVICE_ID);
 ```
 
@@ -359,7 +361,7 @@ var response = await sdk.GetFusion().GetDoorStatus(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns a dict (DoorStateResponse)
 response = await sdk.fusion.get_door_status("DEVICE_ID")
 ```
 
@@ -380,7 +382,7 @@ sdk.fusion().startDoor(DEVICE_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns a CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.fusion().startDoorAsync(DEVICE_ID);
 ```
 
@@ -396,7 +398,7 @@ await sdk.fusion().startDoor(deviceId: DEVICE_ID)
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.fusion().startDoor("DEVICE_ID");
 ```
 
@@ -412,7 +414,7 @@ await sdk.GetFusion().StartDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.start_door("DEVICE_ID")
 ```
 
@@ -433,7 +435,7 @@ sdk.fusion().stopDoor(DEVICE_ID)
 <TabItem value="java" label="Java">
 
 ```java showLineNumbers
-// Returns CompletableFuture<Void>
+// Returns a CompletableFuture<Unit>
 sdk.fusion().stopDoorAsync(DEVICE_ID);
 ```
 
@@ -449,7 +451,7 @@ await sdk.fusion().stopDoor(deviceId: DEVICE_ID)
 <TabItem value="js" label="JavaScript">
 
 ```js showLineNumbers
-// Returns a Promise<any>
+// Returns a Promise<void>
 await com.doordeck.multiplatform.sdk.api.fusion().stopDoor("DEVICE_ID");
 ```
 
@@ -465,7 +467,7 @@ await sdk.GetFusion().StopDoor(DEVICE_ID);
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-# Returns a Future[SimpleNamespace]
+# Returns None
 await sdk.fusion.stop_door("DEVICE_ID")
 ```
 

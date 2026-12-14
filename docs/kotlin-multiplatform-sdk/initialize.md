@@ -101,7 +101,9 @@ var sdk = new DoordeckSdk(cloudAuthToken: "AUTH_TOKEN");
 <TabItem value="python" label="Python">
 
 ```python showLineNumbers
-sdk = doordeck_headless_sdk.InitializeSdk(cloud_auth_token="AUTH_TOKEN")
+from doordeck_headless_sdk import Doordeck
+
+sdk = Doordeck(cloud_auth_token="AUTH_TOKEN")
 ```
 
 </TabItem>
